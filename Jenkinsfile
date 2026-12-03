@@ -10,19 +10,19 @@ pipeline {
 
         stage('Validate Files') {
             steps {
-                sh '''
-                    test -f index.html
-                    test -f style.css
-                    test -f script.js
-                    test -f Dockerfile
-                    echo "All project files found"
+                bat '''
+                    if not exist index.html exit /b 1
+                    if not exist style.css exit /b 1
+                    if not exist script.js exit /b 1
+                    if not exist Dockerfile exit /b 1
+                    echo All project files found
                 '''
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t todo-list-app:latest .'
+                bat 'docker build -t todo-list-app:latest .'
             }
         }
     }
@@ -30,9 +30,6 @@ pipeline {
     post {
         success {
             echo 'Pipeline completed successfully!'
-        }
-        failure {
-            echo 'Pipeline failed. Check the console output.'
         }
     }
 }
